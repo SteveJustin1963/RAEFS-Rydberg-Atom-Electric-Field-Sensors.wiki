@@ -324,4 +324,10 @@ disp('Simulation complete: Energy shift plotted and phonon occupation distributi
 - **Plot 1:** **Energy shift vs. \( \lambda \)** – shows how increasing electron-phonon coupling lowers the electron energy.
 - **Plot 2:** **Phonon number probabilities** for different \( \lambda \) values – shows how stronger coupling increases phonon excitation.
 
+
+![image](https://github.com/user-attachments/assets/bc094d77-0bcd-45b9-9d4c-e5a84c1bcf4d)
+
+
+
+
 Would you like further refinements or extensions, such as adding a **numerical diagonalization of the full Holstein Hamiltonian**? 🚀
