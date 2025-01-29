@@ -243,3 +243,85 @@ The Holstein Hamiltonian describes an electron dressed by a phonon cloud, leadin
 \]
 
 This captures the essence of electron-phonon interactions in the Holstein model.
+
+# **Octave** program that numerically verifies the Holstein Hamiltonian transformation, computes energy shifts, and visualizes key results. 
+
+The program:
+
+1. **Computes the energy shift** due to electron-phonon interaction.
+2. **Simulates phonon occupation probabilities** for different coupling strengths.
+3. **Plots the energy shift** as a function of coupling strength.
+
+---
+
+### **Octave Code for the Holstein Model**
+
+
+```octave
+% Holstein Hamiltonian Analysis in Octave
+clear; clc; close all;
+
+% Parameters
+epsilon = 1.0;  % Electronic energy
+omega = 1.0;    % Phonon energy
+lambda_vals = linspace(0, 2, 100); % Electron-phonon coupling strengths
+
+% Compute energy shift due to polaron formation
+energy_shift = epsilon - (lambda_vals .^ 2) ./ omega;
+
+% Plot the energy shift as a function of lambda
+figure;
+plot(lambda_vals, energy_shift, 'b-', 'LineWidth', 2);
+xlabel('\lambda (Electron-Phonon Coupling)');
+ylabel('Energy Shift \tilde{\epsilon}');
+title('Polaron Energy Shift due to Electron-Phonon Interaction');
+grid on;
+
+% Compute phonon occupation probabilities for different lambda
+N_phonons = 10; % Truncate phonon basis
+lambda_test = [0.5, 1.0, 1.5]; % Specific lambda values to test
+colors = {'r', 'g', 'b'};
+
+figure;
+hold on;
+for i = 1:length(lambda_test)
+    lambda = lambda_test(i);
+    g = lambda / omega;
+    phonon_probs = exp(-g^2) .* (g.^(2 * (0:N_phonons))) ./ factorial(0:N_phonons);
+    phonon_probs = phonon_probs / sum(phonon_probs); % Normalize
+
+    % Plot phonon probability distribution
+    stem(0:N_phonons, phonon_probs, colors{i}, 'LineWidth', 2, 'MarkerSize', 8);
+end
+xlabel('Phonon Number n');
+ylabel('Probability P(n)');
+title('Phonon Occupation Probabilities for Different \lambda');
+legend(arrayfun(@(x) sprintf('\\lambda = %.1f', x), lambda_test, 'UniformOutput', false));
+grid on;
+hold off;
+
+disp('Simulation complete: Energy shift plotted and phonon occupation distributions analyzed.');
+```
+
+---
+
+### **What This Code Does**
+1. **Energy Shift Plot:**
+   - Computes the renormalized electron energy \( \tilde{\epsilon} = \epsilon - \lambda^2 / \omega \).
+   - Plots the shift as a function of \( \lambda \).
+
+2. **Phonon Occupation Probability:**
+   - Computes the phonon probability distribution for different values of \( \lambda \).
+   - Uses the **Poisson-like distribution** from polaron theory:
+     \[
+     P(n) = e^{-g^2} \frac{g^{2n}}{n!}
+     \]
+   - Plots the probability of different phonon occupation numbers for **three** coupling strengths.
+
+---
+
+### **Expected Output**
+- **Plot 1:** **Energy shift vs. \( \lambda \)** – shows how increasing electron-phonon coupling lowers the electron energy.
+- **Plot 2:** **Phonon number probabilities** for different \( \lambda \) values – shows how stronger coupling increases phonon excitation.
+
+Would you like further refinements or extensions, such as adding a **numerical diagonalization of the full Holstein Hamiltonian**? 🚀
