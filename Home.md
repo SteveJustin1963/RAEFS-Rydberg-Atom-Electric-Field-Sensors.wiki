@@ -76,7 +76,8 @@ H = \epsilon d^\dagger d + \omega b^\dagger b + \lambda d^\dagger d (b + b^\dagg
 \]
 Where \(d\) (electron) and \(b\) (phonon) operators are coupled by strength \(\lambda\).
 
-see apendx1
+Appendix 1
+
 ---
 
 ### **4. Optical Lattices for Synthetic Phonons**
@@ -137,8 +138,7 @@ Combine Rydberg sensors, trapped ions, and phononic waveguides for **hybrid quan
 By integrating these approaches, you can pioneer new methods to control, sense, and utilize phonons—bridging atomic-scale physics with macroscopic material properties.
 
 
-# Appendix
-1. 
+# Appendix 1 
 The Holstein Hamiltonian describes the interaction between electrons and phonons and is given by:
 
 \[
