@@ -1,5 +1,5 @@
 # apply to phonon science
-Applying the concepts of Rydberg atom sensors, Penning traps, and alternative bound-state systems to **phonon science** opens exciting possibilities for sensing, communication, and quantum simulation. Below is a structured approach to leverage these tools for phonon-related applications:
+Applying the concepts of Rydberg atom sensors, Penning traps, and alternative bound-state systems to **phonon science** opens exciting possibilities for sensing, communication, and quantum simulation. Below is a structured approach to leverage these tools for phonon-related applications:r electron-phonon cou
 
 ---
 
@@ -71,7 +71,8 @@ Electron-phonon coupling in quantum dots affects their electronic states. Use th
 
 **Modeling:**  
 Solve the **Holstein Hamiltonian** for electron-phonon coupling:  
-```maths
+
+```math
 \[
 H = \epsilon d^\dagger d + \omega b^\dagger b + \lambda d^\dagger d (b + b^\dagger)
 \]
