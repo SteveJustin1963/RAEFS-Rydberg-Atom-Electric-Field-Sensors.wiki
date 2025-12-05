@@ -1,5 +1,5 @@
 # apply to phonon science
-Applying the concepts of Rydberg atom sensors, Penning traps, and alternative bound-state systems to **phonon science** opens exciting possibilities for sensing, communication, and quantum simulation. Below is a structured approach to leverage these tools for phonon-related applications:r electron-phonon cou
+Applying the concepts of Rydberg atom sensors, Penning traps, and alternative bound-state systems to **phonon science** opens exciting possibilities for sensing, communication, and quantum simulation. Below is a structured approach to leverage these tools for phonon-related applications:
 
 ---
 
