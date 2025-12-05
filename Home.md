@@ -21,6 +21,7 @@ Rydberg atoms are exquisitely sensitive to electric fields. Phonons in piezoelec
 
 **Computational Model:**  
 Simulate the interaction between a Rydberg atom and a phonon-induced electric field using time-dependent Schrödinger equations. Parameters:  
+
 ```python
 # Example pseudocode for phonon-Rydberg coupling
 phonon_frequency = 1e12  # THz
@@ -47,6 +48,7 @@ Trapped ions in Penning traps exhibit collective motion analogous to phonons in 
 
 **Simulation (Modified Penning Trap Code):**  
 Extend the Octave code to model **N-particle interactions** and analyze normal modes:  
+
 ```matlab
 % Add Coulomb interactions between trapped particles
 for i = 1:N
@@ -72,12 +74,11 @@ Electron-phonon coupling in quantum dots affects their electronic states. Use th
 **Modeling:**  
 Solve the **Holstein Hamiltonian** for electron-phonon coupling:  
 
-```math
-\[
+$\[
 H = \epsilon d^\dagger d + \omega b^\dagger b + \lambda d^\dagger d (b + b^\dagger)
-\]
-Where \(d\) (electron) and \(b\) (phonon) operators are coupled by strength \(\lambda\).
-```
+\]$
+Where $\(d\)$ (electron) and $\(b\)$ (phonon) operators are coupled by strength $\(\lambda\)$.
+
 
 Appendix 1
 
@@ -144,16 +145,17 @@ By integrating these approaches, you can pioneer new methods to control, sense, 
 # Appendix 1 
 The Holstein Hamiltonian describes the interaction between electrons and phonons and is given by:
 
-\[
+$\[
 H = \epsilon d^\dagger d + \omega b^\dagger b + \lambda d^\dagger d (b + b^\dagger)
-\]
+\]$
+
 
 where:
-- \( d^\dagger, d \) are electron creation and annihilation operators,
-- \( b^\dagger, b \) are phonon creation and annihilation operators,
-- \( \epsilon \) is the electronic energy,
-- \( \omega \) is the phonon frequency,
-- \( \lambda \) is the electron-phonon coupling strength.
+- $\( d^\dagger, d \)$ are electron creation and annihilation operators,
+- $\( b^\dagger, b \)$ are phonon creation and annihilation operators,
+- $\( \epsilon \)$ is the electronic energy,
+- $\( \omega \)$ is the phonon frequency,
+- $\( \lambda \)$ is the electron-phonon coupling strength.
 
 ---
 
@@ -162,58 +164,60 @@ To solve this problem, we use the **Lang-Firsov transformation**, which introduc
 
 Define the unitary transformation:
 
-\[
+
+$\[
 U = e^{g d^\dagger d (b^\dagger - b)}
-\]
+\]$
 
-where \( g = \frac{\lambda}{\omega} \) is a dimensionless electron-phonon coupling parameter.
+where $\( g = \frac{\lambda}{\omega} \)$ is a dimensionless electron-phonon coupling parameter.
 
-Applying \( U \) to the Hamiltonian:
+Applying $\( U \)$ to the Hamiltonian:
 
-\[
+$\[
 H' = U H U^\dagger
-\]
+\]$
 
 Expanding each term under transformation:
 
 1. The phonon term transforms as:
 
-   \[
+   $\[
    U b U^\dagger = b - g d^\dagger d
-   \]
+   \]$
 
-   \[
+
+  $\[
    U b^\dagger U^\dagger = b^\dagger - g d^\dagger d
-   \]
+   \]$
 
    This shifts the phonon operators.
 
 2. The electron number operator remains unchanged:
 
-   \[
+   $\[
    U d^\dagger d U^\dagger = d^\dagger d
-   \]
+   $\]
 
 Using these, the transformed Hamiltonian becomes:
 
-\[
+$\[
 H' = \epsilon d^\dagger d + \omega b^\dagger b - \frac{\lambda^2}{\omega} d^\dagger d
-\]
+\]$
 
 Thus, we obtain:
 
-\[
+$\[
 H' = (\epsilon - \frac{\lambda^2}{\omega}) d^\dagger d + \omega b^\dagger b
-\]
+\]$
 
 ---
 
 ### **Step 2: Interpretation**
 1. The **electronic energy** shifts to an effective value:
 
-   \[
+   $\[
    \tilde{\epsilon} = \epsilon - \frac{\lambda^2}{\omega}
-   \]
+   \]$
 
    This is known as the **polaron shift**, which lowers the energy due to the electron-phonon coupling.
 
@@ -224,26 +228,26 @@ H' = (\epsilon - \frac{\lambda^2}{\omega}) d^\dagger d + \omega b^\dagger b
 ---
 
 ### **Step 3: Eigenstates**
-Since the transformed Hamiltonian is diagonal, the eigenstates are simple products of electron occupation states \( |0\rangle, |1\rangle \) and phonon number states \( |n\rangle \):
+Since the transformed Hamiltonian is diagonal, the eigenstates are simple products of electron occupation states $\( |0\rangle, |1\rangle \)$ and phonon number states $\( |n\rangle \)$:
 
-\[
+$\[
 H' |n, 0\rangle = n\omega |n, 0\rangle
-\]
+\]$
 
-\[
+$\[
 H' |n, 1\rangle = (\tilde{\epsilon} + n\omega) |n, 1\rangle
-\]
+\]$
 
-where \( |n, 0\rangle \) represents \( n \) phonons with no electron, and \( |n, 1\rangle \) represents \( n \) phonons with an electron.
+where $\( |n, 0\rangle \)$ represents $\( n \)$ phonons with no electron, and $\( |n, 1\rangle \)$ represents $\( n \)$ phonons with an electron.
 
 ---
 
 ### **Conclusion**
 The Holstein Hamiltonian describes an electron dressed by a phonon cloud, leading to a **polaron**. The main result is the renormalization of the electron energy:
 
-\[
+$\[
 \tilde{\epsilon} = \epsilon - \frac{\lambda^2}{\omega}
-\]
+\]$
 
 This captures the essence of electron-phonon interactions in the Holstein model.
 
@@ -310,22 +314,22 @@ disp('Simulation complete: Energy shift plotted and phonon occupation distributi
 
 ### **What This Code Does**
 1. **Energy Shift Plot:**
-   - Computes the renormalized electron energy \( \tilde{\epsilon} = \epsilon - \lambda^2 / \omega \).
-   - Plots the shift as a function of \( \lambda \).
+   - Computes the renormalized electron energy $\( \tilde{\epsilon} = \epsilon - \lambda^2 / \omega \)$.
+   - Plots the shift as a function of $\( \lambda \)$.
 
 2. **Phonon Occupation Probability:**
-   - Computes the phonon probability distribution for different values of \( \lambda \).
+   - Computes the phonon probability distribution for different values of $\( \lambda \)$.
    - Uses the **Poisson-like distribution** from polaron theory:
-     \[
+     $\[
      P(n) = e^{-g^2} \frac{g^{2n}}{n!}
-     \]
+     \]$
    - Plots the probability of different phonon occupation numbers for **three** coupling strengths.
 
 ---
 
 ### **Expected Output**
-- **Plot 1:** **Energy shift vs. \( \lambda \)** – shows how increasing electron-phonon coupling lowers the electron energy.
-- **Plot 2:** **Phonon number probabilities** for different \( \lambda \) values – shows how stronger coupling increases phonon excitation.
+- **Plot 1:** **Energy shift vs. $\( \lambda \)$** – shows how increasing electron-phonon coupling lowers the electron energy.
+- **Plot 2:** **Phonon number probabilities** for different $\( \lambda \)$ values – shows how stronger coupling increases phonon excitation.
 
 
 ![image](https://github.com/user-attachments/assets/bc094d77-0bcd-45b9-9d4c-e5a84c1bcf4d)
