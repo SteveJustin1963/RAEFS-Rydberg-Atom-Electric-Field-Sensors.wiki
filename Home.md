@@ -71,10 +71,12 @@ Electron-phonon coupling in quantum dots affects their electronic states. Use th
 
 **Modeling:**  
 Solve the **Holstein Hamiltonian** for electron-phonon coupling:  
+```maths
 \[
 H = \epsilon d^\dagger d + \omega b^\dagger b + \lambda d^\dagger d (b + b^\dagger)
 \]
 Where \(d\) (electron) and \(b\) (phonon) operators are coupled by strength \(\lambda\).
+```
 
 Appendix 1
 
